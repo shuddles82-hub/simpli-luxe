@@ -30,6 +30,25 @@ const KIT_PRODUCTS = [
   },
 ];
 
+// Retail storefronts. Sam's Club (https://samsclub.co/4k8Ruyr) is held
+// back until Staci confirms she wants it listed; add it here when she does.
+const STOREFRONTS = [
+  {
+    id: 'amazon',
+    store: 'Amazon',
+    desc: 'Everyday finds and home favorites, all in one storefront.',
+    cta: 'Shop My Amazon Storefront',
+    href: 'https://www.amazon.com/shop/simplistaci05',
+  },
+  {
+    id: 'walmart',
+    store: 'Walmart',
+    desc: 'Luxe for less picks from the Walmart storefront.',
+    cta: 'Shop My Walmart Storefront',
+    href: 'https://walmrt.us/3WmMxZ8',
+  },
+];
+
 export default async function ShopPage() {
   const collections = await getCollectionsContent();
 
@@ -160,6 +179,97 @@ export default async function ShopPage() {
             </div>
             <a href={p.href} target="_blank" rel="noreferrer" className="kit-cta">
               {p.cta}
+            </a>
+          </div>
+        ))}
+      </div>
+
+      <div style={{ padding: '48px 24px 20px', maxWidth: 900, margin: '0 auto' }}>
+        <div className="sey" style={{ marginBottom: 5 }}>
+          Retail Storefronts · Curated by Staci
+        </div>
+        <h3
+          style={{
+            fontFamily: "'Cormorant Garamond',serif",
+            fontWeight: 300,
+            fontSize: 30,
+            color: 'var(--obs)',
+            marginBottom: 4,
+          }}
+        >
+          Shop My <em style={{ fontStyle: 'italic', color: 'var(--taupe)' }}>Storefronts</em>
+        </h3>
+        <p
+          style={{
+            fontFamily: "'Jost',sans-serif",
+            fontWeight: 300,
+            fontSize: 12,
+            color: 'var(--taupe)',
+            lineHeight: 1.8,
+          }}
+        >
+          #ad #affiliate: I may earn a small commission when you shop through these links, at no
+          extra cost to you.
+        </p>
+      </div>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))',
+          gap: 3,
+          padding: 3,
+          maxWidth: 900,
+          margin: '0 auto',
+        }}
+      >
+        {STOREFRONTS.map((s) => (
+          <div
+            key={s.id}
+            style={{
+              background: 'linear-gradient(160deg,#0d0d0d,#1a1408)',
+              border: '1px solid rgba(201,169,110,0.18)',
+              padding: '24px 20px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 10,
+            }}
+          >
+            <div
+              style={{
+                fontFamily: "'Jost',sans-serif",
+                fontWeight: 300,
+                fontSize: 7,
+                letterSpacing: '0.32em',
+                textTransform: 'uppercase',
+                color: 'var(--gold)',
+              }}
+            >
+              Storefront
+            </div>
+            <div
+              style={{
+                fontFamily: "'Cormorant Garamond',serif",
+                fontWeight: 500,
+                fontSize: 22,
+                color: 'var(--ww)',
+              }}
+            >
+              {s.store}
+            </div>
+            <div
+              style={{
+                fontFamily: "'Jost',sans-serif",
+                fontWeight: 300,
+                fontSize: 11,
+                color: 'rgba(253,250,245,0.5)',
+                lineHeight: 1.65,
+                flex: 1,
+              }}
+            >
+              {s.desc}
+            </div>
+            <a href={s.href} target="_blank" rel="noreferrer sponsored" className="kit-cta">
+              {s.cta}
             </a>
           </div>
         ))}

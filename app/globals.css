@@ -308,6 +308,7 @@ footer{background:var(--obs);padding:38px 24px 24px;border-top:1px solid rgba(20
 .pl-journal-meta{font-family:'Jost',sans-serif;font-weight:300;font-size:8px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;display:flex;gap:10px;align-items:center;}
 .pl-journal-t{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:17px;color:var(--obs);margin-bottom:4px;}
 .pl-journal-b{font-family:'Jost',sans-serif;font-weight:300;font-size:12px;color:var(--taupe);line-height:1.8;white-space:pre-line;}
+@media (max-width:768px){.acc-input{font-size:16px;}}
 textarea.acc-input{min-height:96px;resize:vertical;font-family:'Jost',sans-serif;}
 .pl-vision{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;margin-bottom:14px;}
 .pl-vision-item{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--cream);}

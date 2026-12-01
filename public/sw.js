@@ -4,7 +4,7 @@
 // It only makes the site installable and gives a gentle offline page
 // plus faster repeat loads of static assets.
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const STATIC_CACHE = `simpli-luxe-static-${VERSION}`;
 const PAGE_CACHE = `simpli-luxe-pages-${VERSION}`;
 
@@ -50,8 +50,12 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(PAGE_CACHE).then((cache) => cache.put(request, copy));
+          // Only keep good copies, and never keep the sign-in page: a
+          // stale copy of it can leave the form unable to work.
+          if (response.ok && !url.pathname.startsWith('/account')) {
+            const copy = response.clone();
+            caches.open(PAGE_CACHE).then((cache) => cache.put(request, copy));
+          }
           return response;
         })
         .catch(
@@ -69,8 +73,13 @@ self.addEventListener('fetch', (event) => {
         (cached) =>
           cached ||
           fetch(request).then((response) => {
-            const copy = response.clone();
-            caches.open(STATIC_CACHE).then((cache) => cache.put(request, copy));
+            // Never cache a failed response: a single 404 for a build
+            // file would otherwise be served forever and stop the page
+            // from coming to life.
+            if (response.ok) {
+              const copy = response.clone();
+              caches.open(STATIC_CACHE).then((cache) => cache.put(request, copy));
+            }
             return response;
           })
       )
@@ -83,8 +92,10 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     fetch(request)
       .then((response) => {
-        const copy = response.clone();
-        caches.open(STATIC_CACHE).then((cache) => cache.put(request, copy));
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(STATIC_CACHE).then((cache) => cache.put(request, copy));
+        }
         return response;
       })
       .catch(() => caches.match(request))
