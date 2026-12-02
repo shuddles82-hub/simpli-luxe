@@ -1,0 +1,30 @@
+{
+  "format": "divine-alignment-seed",
+  "version": 1,
+  "kind": "example",
+  "label": "Example data (fictional, for trying the app)",
+  "year": 2027,
+  "profile": {
+    "affirmation": "Example affirmation: I plan with care and leave room for joy.",
+    "editionTitle": "Example Edition"
+  },
+  "focusPeriods": [
+    { "period_key": "2027-Q1", "title": "Example: Lay the foundation", "focus": "Example quarter focus. Replace with your own." }
+  ],
+  "goals": [
+    { "key": "read", "title": "Example: Read 12 books this year", "domain_id": "my_life", "category": "Personal Development", "goal_type": "numeric", "progress_method": "numeric", "baseline": 0, "target_value": 12, "unit": "books", "target_approval": "proposed", "notes": "Example record. Safe to delete." },
+    { "key": "walks", "title": "Example: Build a gentle walking routine", "domain_id": "my_life", "category": "Health and Wellness", "goal_type": "checklist", "progress_method": "tasks", "notes": "Example record. Safe to delete." },
+    { "key": "faith", "title": "Example: Keep a weekly reflection practice", "domain_id": "my_life", "category": "Faith", "goal_type": "reflective", "progress_method": "none", "notes": "Reflective goals are never scored." },
+    { "key": "home", "title": "Example: Plan a shared home refresh", "domain_id": "our_life", "category": "Home and Family", "goal_type": "checklist", "progress_method": "tasks", "commitment": "shared_proposed", "notes": "Example record. Safe to delete." },
+    { "key": "newsletter", "title": "Example: Grow a newsletter to 500 readers", "domain_id": "my_legacy", "category": "Email Community", "goal_type": "numeric", "progress_method": "numeric", "target_value": 500, "unit": "subscribers", "target_approval": "proposed", "notes": "Baseline intentionally left blank to show how unknown baselines display." }
+  ],
+  "tasks": [
+    { "title": "Example: Choose a walking route", "goal": "walks", "domain_id": "my_life", "category": "Health and Wellness", "priority": "Medium" },
+    { "title": "Example: Buy comfortable walking shoes", "goal": "walks", "domain_id": "my_life", "category": "Health and Wellness", "priority": "Low" },
+    { "title": "Example: List rooms to refresh", "goal": "home", "domain_id": "our_life", "category": "Home and Family", "priority": "Medium" }
+  ],
+  "milestones": [
+    { "title": "Example: Friend's birthday", "domain_id": "my_life", "kind": "birthday", "date_precision": "day", "date_value": "2027-03-14", "date_status": "confirmed", "recurs_annually": true },
+    { "title": "Example: Summer trip window", "domain_id": "my_life", "kind": "travel", "date_precision": "month", "date_value": "2027-07", "date_status": "tentative" }
+  ]
+}
