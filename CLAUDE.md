@@ -20,7 +20,7 @@ In this repo:
 - `model-audit-log.md`: what each new-model audit found, fixed, and left open. Read it before auditing.
 - `docs/simpli-luxe-concierge.md`, `docs/simpli-luxe-link-desk.md`, `docs/simpli-luxe-pr-desk.md`: Staci's Simpli Luxe Concierge, a separate morning back office that runs as a scheduled task and a private page. Not part of the app and not deployed.
 - `tools/reel/make_reel.py`: Footage to Reel, a local ffmpeg script for branded 9:16 rough cuts. Not part of the app.
-- `divine-alignment/`: Staci's private personal operating system, a separate local-only Next.js app with its own `package.json` and its own `CLAUDE.md`. Not part of the site, excluded from Vercel by `.vercelignore`, never deployed. This repo is public, so its personal data (`data/`, `seed/personal.json`, backups) is git-ignored and must never be committed.
+- Divine Alignment, Staci's private personal operating system, is not in this repo. It lives in its own private repository, `shuddles82-hub/divine-alignment`, and is never deployed. Do not add it or its personal data back here.
 
 Never commit income figures, collab rates or contract terms to this repo. Those live in Airtable and on the private Concierge page.
 
