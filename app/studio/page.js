@@ -11,6 +11,8 @@ export const metadata = {
   title: 'Simpli Luxe Studio · UGC Portfolio',
   description: DESCRIPTION,
   openGraph: { title: 'Simpli Luxe Studio · UGC Portfolio', description: DESCRIPTION },
+  // Shared by direct link with brands only, so keep it out of search results.
+  robots: { index: false, follow: false },
 };
 
 // Matches the Category options in the Portfolio Pipeline table.
@@ -37,7 +39,10 @@ export default async function StudioPage() {
   const pieces = await getPortfolioContent();
 
   return (
-    <>
+    <div className="st-page">
+      <div className="st-top">
+        <img src="/logo.png" alt="Simpli Luxe" className="st-logo" />
+      </div>
       <div className="ph2" style={{ minHeight: 'auto', padding: '64px 24px 52px' }}>
         <div className="pi">
           <div className="p-ey">Simpli Luxe Studio · UGC</div>
@@ -128,6 +133,6 @@ export default async function StudioPage() {
       </section>
 
       <Footer series="Simpli Luxe Studio" links={['Instagram', 'TikTok']} />
-    </>
+    </div>
   );
 }

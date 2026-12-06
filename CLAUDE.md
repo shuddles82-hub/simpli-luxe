@@ -65,7 +65,7 @@ The Supabase project is on the free plan, which pauses after about a week withou
 
 ## Project conventions
 
-- App routes: `/`, `/luxe-code`, `/luxe-code/[id]`, `/luxuries`, `/edit`, `/edit/[id]`, `/styled`, `/shift`, `/shift/[id]`, `/shift/notes`, `/lessons`, `/lessons/[id]`, `/sip`, `/sip/[id]`, `/premium`, `/shop`, `/planner`, `/simplibot`, `/insider`, `/insider/[id]`, `/library`, `/account`, `/account/reset`, `/studio` (UGC portfolio for brands; reads Portfolio Pipeline rows marked `In portfolio`, public fields only, never rates)
+- App routes: `/`, `/luxe-code`, `/luxe-code/[id]`, `/luxuries`, `/edit`, `/edit/[id]`, `/styled`, `/shift`, `/shift/[id]`, `/shift/notes`, `/lessons`, `/lessons/[id]`, `/sip`, `/sip/[id]`, `/premium`, `/shop`, `/planner`, `/simplibot`, `/insider`, `/insider/[id]`, `/library`, `/account`, `/account/reset`, `/studio` (UGC portfolio, a standalone page Staci sends to brands by direct link: no app menu, not linked from the app, hidden from search engines; reads Portfolio Pipeline rows marked `In portfolio`, public fields only, never rates)
 - API routes: `/api/sips/[id]`, `/api/lessons/[id]`, `/api/insider/[id]`, `/api/simplibot`, `/api/library`, `/api/library/download`, `/api/stripe/{checkout,webhook,portal,sync,price}`, `/api/kit/{subscribe,preferences,notify-content}`, `/api/cron/{retrigger-reminders,keep-alive}`
 - Pages call `lib/content.js` (`get*Content()`), the live-or-fallback layer. Never call `lib/airtable.js` fetchers directly from a page; that skips the built-in fallback content.
 - `lib/airtable.js` follows Airtable paging, so tables past 100 records are read in full.

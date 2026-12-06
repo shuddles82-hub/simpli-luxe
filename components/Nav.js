@@ -23,6 +23,9 @@ const TABS = [
 
 export default function Nav() {
   const pathname = usePathname();
+  // /studio is a standalone page Staci sends to brands directly. It is
+  // not part of the app, so it gets no app menu.
+  if (pathname.startsWith('/studio')) return null;
   const isActive = (href) =>
     href === '/' ? pathname === '/' : pathname.startsWith(href);
 

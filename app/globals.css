@@ -445,3 +445,7 @@ textarea.acc-input{min-height:96px;resize:vertical;font-family:'Jost',sans-serif
 .st-mail{font-family:'Jost',sans-serif;font-weight:300;font-size:12px;color:var(--taupe);margin-top:14px;}
 @media (min-width:700px){.st-grid{grid-template-columns:repeat(2,1fr);}.st-cats{grid-template-columns:repeat(2,1fr);}}
 @media (min-width:1080px){.st-grid{grid-template-columns:repeat(3,1fr);}}
+/* /studio has no app menu, so drop the space reserved for it */
+main:has(.st-page){padding-top:0;}
+.st-top{background:var(--ww);border-bottom:1px solid var(--sb);height:var(--nh);display:flex;align-items:center;justify-content:center;}
+.st-logo{height:38px;width:auto;display:block;}
