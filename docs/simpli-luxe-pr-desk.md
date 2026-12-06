@@ -16,7 +16,7 @@ The Concierge's PR agent and editor for Simpli Luxe Studio, Staci's UGC business
 1. **Script.** Paste a script into the Concierge chat. Claude files it in Portfolio Pipeline with the category and rate card deliverable it shows off, writes a second hook (The Starter promises 2 hooks per video, so the portfolio should show that) and a shot list.
 2. **Film.** Shoot at 1080p, 30 fps. Film each hook separately and grab 5 to 10 seconds of b-roll per shot.
 3. **Edit.** Upload the clips. Claude cuts a branded 9:16 version with `tools/reel/make_reel.py`, one per hook, plus a clean cover frame. For a brand-style portfolio piece, leave off the Simpli Luxe end card, since brands post UGC on their own channels.
-4. **Portfolio.** Finish in Edits or CapCut if needed, upload to the portfolio, and add the link to the row.
+4. **Portfolio.** Finish in Edits or CapCut if needed, post it (Instagram or TikTok embed best), paste the post link into the row's `Portfolio Link`, and set Status to `In portfolio`. It appears on simpliluxe.com/studio within about 10 minutes. Only the title, category, deliverable, product or brand, and the video show there; scripts, hooks and notes stay private.
 
 Aim for at least one piece per category on the rate card, and at least one of each video deliverable.
 
@@ -40,7 +40,7 @@ Subject: UGC for [Brand]: [one-line idea]
 >
 > One idea: [a concept in one sentence, for example a 30-second "desk to dinner" routine showing the blazer three ways].
 >
-> I create polished, real-life UGC for fashion, beauty, home and wellness brands. My portfolio is here: [portfolio link], and my 2026 rate card is attached. For a first project, The Starter gives you 3 videos with 2 hooks each, ready to A/B test.
+> I create polished, real-life UGC for fashion, beauty, home and wellness brands. My portfolio is here: simpliluxe.com/studio, and my 2026 rate card is attached. For a first project, The Starter gives you 3 videos with 2 hooks each, ready to A/B test.
 >
 > Would you be open to a product send or a quick call this month?
 >
