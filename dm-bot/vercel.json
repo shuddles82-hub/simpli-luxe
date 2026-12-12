@@ -1,0 +1,4 @@
+{
+  "cleanUrls": true,
+  "crons": [{ "path": "/api/refresh", "schedule": "17 14 * * *" }]
+}
