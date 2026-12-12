@@ -42,7 +42,7 @@ test('keyword matching', () => {
 
 test('messages follow the brand rules', () => {
   for (const k of KEYWORDS) {
-    assert.ok(!k.message.includes('—'), `${k.key} has an em dash`);
+    assert.ok(!k.message.includes('\u2014'), `${k.key} has an em dash`);
     assert.ok(k.message.endsWith('Stay simpli luxe.'), `${k.key} sign-off`);
     assert.ok(k.message.length < 1000);
   }
