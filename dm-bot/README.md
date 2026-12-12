@@ -5,7 +5,7 @@ When someone comments a keyword on an @simpli_staci post, this sends them one In
 | Keyword | Matches | Sends |
 | --- | --- | --- |
 | WINTERLIST | anywhere in the comment, spaces ignored ("winter list please") | the Winter List page, simpliluxe.kit.com/winterlist |
-| GUIDE | the whole comment is "guide" or "gift guide" | both gift guides: your Amazon storefront and your ShopMy shop |
+| GUIDE | the whole comment is "guide" or "gift guide" | your ShopMy gift guide |
 | APP | the whole comment is "app" | simpliluxe.com |
 
 Rules built in: one reply per comment, one DM per person per keyword per day (Eastern time), never your own comments, and nothing older than 7 days (Instagram's limit for a reply). The messages live in `lib/keywords.js`.
@@ -35,7 +35,8 @@ Rules built in: one reply per comment, one DM per person per keyword per day (Ea
    - `WEBHOOK_VERIFY_TOKEN`: any long random word you make up
    - `CRON_SECRET`: another long random word you make up
    - `DRY_RUN`: `true`
-   - Optional, `GUIDE_AMAZON_LINK` and `GUIDE_SHOPMY_LINK`: only if you want GUIDE to send a specific gift guide collection instead of your whole storefront or shop. Set either to `off` to leave it out of the message.
+   - Optional, `GUIDE_SHOPMY_LINK`: only if you want GUIDE to open a specific ShopMy gift guide collection instead of your saved ShopMy link.
+   - Optional, `GUIDE_AMAZON_LINK`: leave it unset. Amazon stays out of DMs unless you add your storefront link here after confirming Amazon's Associates rules allow it.
 4. Deploy. Then Storage, Create, Upstash for Redis (free), connect it to this project, and Redeploy.
 5. Open `https://YOUR-PROJECT.vercel.app/api/log?key=YOUR_CRON_SECRET`. You should see the status table, with no "Problem" row.
 6. cron-job.org: new job, URL `https://YOUR-PROJECT.vercel.app/api/poll?key=YOUR_CRON_SECRET`, every 1 minute.
@@ -57,7 +58,7 @@ Open the log first. Common causes:
 - **Nothing appears at all**: the webhook isn't verified or the app isn't Live. The 1-minute poll still catches comments, so check the "Last poll" row for an error.
 - **"not the thread owner" or permission errors**: Manychat is still connected. Disconnect it.
 - **Instagram 190 or "invalid token"**: the token was pasted with a space or has expired. Generate a new one, update `IG_ACCESS_TOKEN`, redeploy.
-- **GUIDE comments are skipped**: both `GUIDE_AMAZON_LINK` and `GUIDE_SHOPMY_LINK` are set to `off`. Turn at least one back on and redeploy.
+- **GUIDE comments are skipped**: `GUIDE_SHOPMY_LINK` is set to `off`. Remove it or put a link in, then redeploy.
 
 ## Tests
 

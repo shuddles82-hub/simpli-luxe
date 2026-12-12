@@ -16,12 +16,13 @@ export const KEYWORDS = [
     key: 'GUIDE',
     match: 'exact',
     terms: ['guide', 'giftguide'],
-    // Sends both gift guides. Each link can be changed in Vercel without touching code:
-    //   GUIDE_AMAZON_LINK  (default: the Amazon storefront)
-    //   GUIDE_SHOPMY_LINK  (default: the ShopMy shop)
-    // Set either one to "off" to leave it out. If both are off, GUIDE comments are skipped.
+    // Sends the ShopMy gift guide. Links can be changed in Vercel without touching code:
+    //   GUIDE_SHOPMY_LINK  (default: the ShopMy shop; "off" leaves it out)
+    //   GUIDE_AMAZON_LINK  (default: off. Amazon is left out of DMs until Staci confirms
+    //                       Associates rules allow storefront links in private messages.)
+    // If both are off, GUIDE comments are skipped.
     message: (env) => {
-      const amazon = linkFrom(env.GUIDE_AMAZON_LINK, 'https://a.co/d/0evyo9Yv');
+      const amazon = linkFrom(env.GUIDE_AMAZON_LINK, null);
       const shopmy = linkFrom(env.GUIDE_SHOPMY_LINK, 'https://shopmy.us/shop?Curator_id=179755&tab=collections&Section_id=2004956');
       const close = ' A few of my favorite little luxuries for gifting and for your own soft life. Some links are affiliate links. #ad Stay simpli luxe.';
       if (amazon && shopmy) return `Here are the Simpli Luxe gift guides, Luxe Lifer. On Amazon: ${amazon} On ShopMy: ${shopmy}${close}`;

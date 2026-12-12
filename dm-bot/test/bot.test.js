@@ -49,15 +49,17 @@ test('messages follow the brand rules', () => {
   }
 });
 
-test('GUIDE sends Amazon and ShopMy, each can be swapped or turned off', () => {
+test('GUIDE sends ShopMy only by default; Amazon only if a link is set', () => {
   const guide = KEYWORDS.find((k) => k.key === 'GUIDE');
-  const both = buildMessage(guide, {}).text;
-  assert.match(both, /On Amazon: https:\/\/a\.co\/d\/0evyo9Yv On ShopMy: https:\/\/shopmy\.us\/shop\?Curator_id=179755/);
-  assert.match(both, /#ad Stay simpli luxe\.$/);
+  const def = buildMessage(guide, {}).text;
+  assert.match(def, /gift guide, Luxe Lifer: https:\/\/shopmy\.us\/shop\?Curator_id=179755/);
+  assert.ok(!/amazon|a\.co/i.test(def));
+  assert.match(def, /#ad Stay simpli luxe\.$/);
   const custom = buildMessage(guide, { GUIDE_SHOPMY_LINK: ' https://shopmy.us/collections/gift ' }).text;
-  assert.match(custom, /On ShopMy: https:\/\/shopmy\.us\/collections\/gift A few/);
-  assert.match(buildMessage(guide, { GUIDE_AMAZON_LINK: 'off' }).text, /gift guide, Luxe Lifer: https:\/\/shopmy\.us/);
-  assert.ok(buildMessage(guide, { GUIDE_AMAZON_LINK: 'off', GUIDE_SHOPMY_LINK: 'OFF' }).missing);
+  assert.match(custom, /Luxe Lifer: https:\/\/shopmy\.us\/collections\/gift A few/);
+  const both = buildMessage(guide, { GUIDE_AMAZON_LINK: 'https://a.co/d/0evyo9Yv' }).text;
+  assert.match(both, /On Amazon: https:\/\/a\.co\/d\/0evyo9Yv On ShopMy:/);
+  assert.ok(buildMessage(guide, { GUIDE_SHOPMY_LINK: 'off' }).missing);
 });
 
 test('messages follow the brand rules (GUIDE included)', () => {
