@@ -1,0 +1,10 @@
+{
+  "name": "simpli-luxe-dm-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Instagram comment keyword to DM bot for @simpli_staci",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test test/*.test.js" },
+  "dependencies": { "@upstash/redis": "1.34.3" }
+}
