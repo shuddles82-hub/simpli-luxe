@@ -16,11 +16,19 @@ export const KEYWORDS = [
     key: 'GUIDE',
     match: 'exact',
     terms: ['guide', 'giftguide'],
-    // {GUIDE_LINK} is filled from the GUIDE_LINK environment variable in Vercel.
-    // Until it is set, GUIDE comments are logged and skipped, never sent with a blank link.
-    message:
-      'Here is the Simpli Luxe gift guide, Luxe Lifer: {GUIDE_LINK} A few of my favorite little luxuries for gifting and for your own soft life. Some links are affiliate links. #ad Stay simpli luxe.',
-    needs: ['GUIDE_LINK'],
+    // Sends both gift guides. Each link can be changed in Vercel without touching code:
+    //   GUIDE_AMAZON_LINK  (default: the Amazon storefront)
+    //   GUIDE_SHOPMY_LINK  (default: the ShopMy shop)
+    // Set either one to "off" to leave it out. If both are off, GUIDE comments are skipped.
+    message: (env) => {
+      const amazon = linkFrom(env.GUIDE_AMAZON_LINK, 'https://a.co/d/0evyo9Yv');
+      const shopmy = linkFrom(env.GUIDE_SHOPMY_LINK, 'https://shopmy.us/shop?Curator_id=179755&tab=collections&Section_id=2004956');
+      const close = ' A few of my favorite little luxuries for gifting and for your own soft life. Some links are affiliate links. #ad Stay simpli luxe.';
+      if (amazon && shopmy) return `Here are the Simpli Luxe gift guides, Luxe Lifer. On Amazon: ${amazon} On ShopMy: ${shopmy}${close}`;
+      if (amazon || shopmy) return `Here is the Simpli Luxe gift guide, Luxe Lifer: ${amazon || shopmy}${close}`;
+      return null;
+    },
+    missingNote: 'both gift guide links are off; set GUIDE_AMAZON_LINK or GUIDE_SHOPMY_LINK in Vercel',
   },
   {
     key: 'APP',
@@ -47,10 +55,15 @@ export function matchKeyword(text, keywords = KEYWORDS) {
   return null;
 }
 
-// Fills {PLACEHOLDERS} from env. Returns { text } or { missing: [...] }.
+function linkFrom(value, fallback) {
+  const v = String(value ?? '').trim();
+  if (v.toLowerCase() === 'off') return null;
+  return v || fallback;
+}
+
+// Returns { text } or { missing: 'what to fix' }.
 export function buildMessage(keyword, env) {
-  const missing = (keyword.needs || []).filter((name) => !String(env[name] || '').trim());
-  if (missing.length) return { missing };
-  const text = keyword.message.replace(/\{([A-Z_]+)\}/g, (_, name) => String(env[name] || '').trim());
+  const text = typeof keyword.message === 'function' ? keyword.message(env) : keyword.message;
+  if (!text) return { missing: keyword.missingNote || 'message is empty' };
   return { text };
 }

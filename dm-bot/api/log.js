@@ -23,7 +23,7 @@ export default async function handler(req, res) {
     ['Mode', dryRun ? 'DRY RUN: logs "would send", sends nothing' : 'LIVE: sending DMs'],
     ['Account', username ? '@' + username : 'not checked yet (runs on the first comment or poll)'],
     ['Keywords', KEYWORDS.map((k) => k.key).join(', ')],
-    ['GUIDE link', String(env.GUIDE_LINK || '').trim() ? 'set' : 'NOT SET: GUIDE comments are skipped'],
+    ['GUIDE links', ['GUIDE_AMAZON_LINK', 'GUIDE_SHOPMY_LINK'].map((n) => `${n.replace('GUIDE_', '').replace('_LINK', '')}: ${String(env[n] || '').trim().toLowerCase() === 'off' ? 'off' : String(env[n] || '').trim() ? 'custom link' : 'default'}`).join(', ')],
     ['Last poll', pollLast ? `${pollLast.at}${pollLast.error ? ' ERROR: ' + pollLast.error : `, ${pollLast.posts} posts, ${pollLast.comments} comments`}` : 'none yet'],
     ['Token', tokenInfo && tokenInfo.refreshedAt ? `refreshed ${tokenInfo.refreshedAt}` : 'using the token pasted into Vercel'],
     ...(problem ? [['Problem', problem]] : []),

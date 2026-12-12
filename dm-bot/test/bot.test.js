@@ -42,16 +42,29 @@ test('keyword matching', () => {
 
 test('messages follow the brand rules', () => {
   for (const k of KEYWORDS) {
-    assert.ok(!k.message.includes('\u2014'), `${k.key} has an em dash`);
-    assert.ok(k.message.endsWith('Stay simpli luxe.'), `${k.key} sign-off`);
-    assert.ok(k.message.length < 1000);
+    const t = buildMessage(k, {}).text;
+    assert.ok(!t.includes('\u2014'), `${k.key} has an em dash`);
+    assert.ok(t.endsWith('Stay simpli luxe.'), `${k.key} sign-off`);
+    assert.ok(t.length < 1000);
   }
 });
 
-test('GUIDE waits for GUIDE_LINK', () => {
+test('GUIDE sends Amazon and ShopMy, each can be swapped or turned off', () => {
   const guide = KEYWORDS.find((k) => k.key === 'GUIDE');
-  assert.deepEqual(buildMessage(guide, {}).missing, ['GUIDE_LINK']);
-  assert.match(buildMessage(guide, { GUIDE_LINK: ' https://shopmy.us/x ' }).text, /Luxe Lifer: https:\/\/shopmy\.us\/x A few/);
+  const both = buildMessage(guide, {}).text;
+  assert.match(both, /On Amazon: https:\/\/a\.co\/d\/0evyo9Yv On ShopMy: https:\/\/shopmy\.us\/shop\?Curator_id=179755/);
+  assert.match(both, /#ad Stay simpli luxe\.$/);
+  const custom = buildMessage(guide, { GUIDE_SHOPMY_LINK: ' https://shopmy.us/collections/gift ' }).text;
+  assert.match(custom, /On ShopMy: https:\/\/shopmy\.us\/collections\/gift A few/);
+  assert.match(buildMessage(guide, { GUIDE_AMAZON_LINK: 'off' }).text, /gift guide, Luxe Lifer: https:\/\/shopmy\.us/);
+  assert.ok(buildMessage(guide, { GUIDE_AMAZON_LINK: 'off', GUIDE_SHOPMY_LINK: 'OFF' }).missing);
+});
+
+test('messages follow the brand rules (GUIDE included)', () => {
+  const guide = KEYWORDS.find((k) => k.key === 'GUIDE');
+  const t = buildMessage(guide, {}).text;
+  assert.ok(!t.includes('\u2014'));
+  assert.ok(t.length < 1000);
 });
 
 test('dry run logs and sends nothing', async () => {

@@ -39,7 +39,7 @@ export function createHandler({ store, ig, env, now = () => new Date() }) {
 
     const built = buildMessage(keyword, env);
     if (built.missing) {
-      await store.log({ ...base, keyword: keyword.key, outcome: 'skipped', note: `set ${built.missing.join(', ')} in Vercel first` });
+      await store.log({ ...base, keyword: keyword.key, outcome: 'skipped', note: built.missing });
       return { outcome: 'missing-config' };
     }
 
