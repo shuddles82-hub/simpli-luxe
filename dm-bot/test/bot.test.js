@@ -128,3 +128,33 @@ test('webhook signature and payload', () => {
   assert.equal(c[0].fromUsername, 'a');
   assert.equal(c[0].mediaId, 'm1');
 });
+
+test('picks the right Meta host from the token', async () => {
+  const { loginKind, createIg } = await import('../lib/ig.js');
+  assert.equal(loginKind('IGAAxyz', {}), 'instagram');
+  assert.equal(loginKind('EAAGxyz', {}), 'facebook');
+  assert.equal(loginKind('EAAGxyz', { IG_LOGIN: 'instagram' }), 'instagram');
+
+  // Facebook or Unified login with a user token: finds the Page, sends through it with the Page token.
+  const calls = [];
+  const fetchImpl = async (url, opts) => {
+    calls.push({ url, auth: opts.headers.Authorization, body: opts.body });
+    const u = new URL(url);
+    let data = {};
+    if (u.pathname.endsWith('/me')) data = { id: 'user1', name: 'Staci' };
+    else if (u.pathname.endsWith('/me/accounts')) data = { data: [{ id: 'page9', access_token: 'PAGETOKEN', instagram_business_account: { id: '178414', username: 'simpli_staci' } }] };
+    else if (u.pathname.endsWith('/page9/messages')) data = { recipient_id: 'r', message_id: 'm' };
+    return { ok: true, status: 200, json: async () => data };
+  };
+  const mem = new Map();
+  const store = { async get(k) { return mem.get(k) ?? null; }, async set(k, v) { mem.set(k, v); } };
+  const ig = createIg({ store, env: { IG_ACCESS_TOKEN: 'EAAuser' }, fetchImpl });
+  assert.equal(await ig.ownUserId(), '178414');
+  await ig.sendPrivateReply('c1', 'hi');
+  const send = calls.at(-1);
+  assert.match(send.url, /^https:\/\/graph\.facebook\.com\/v23\.0\/page9\/messages$/);
+  assert.equal(send.auth, 'Bearer PAGETOKEN');
+  assert.deepEqual(JSON.parse(send.body), { recipient: { comment_id: 'c1' }, message: { text: 'hi' } });
+  assert.equal(mem.get('ig:username'), 'simpli_staci');
+  assert.deepEqual(await ig.refreshToken(), { skipped: true });
+});

@@ -23,8 +23,11 @@ Rules built in: one reply per comment, one DM per person per keyword per day (Ea
 
 ### 1. Instagram (10 min)
 1. Instagram app: Settings and activity, Messages and story replies, Message controls, Connected tools: turn on Allow access to messages.
-2. developers.facebook.com/apps: Create App, name it "Simpli Luxe DM", use case "Manage messaging & content on Instagram".
-3. API setup with Instagram login: add @simpli_staci, Generate token, and copy the Instagram app secret. Keep both in your password manager. Never paste them into a chat.
+2. developers.facebook.com/apps: Create App, name it "Simpli Luxe DM", use case "Manage messaging & content on Instagram", connect the Simpli Staci business portfolio.
+3. Newer apps use **API setup with Unified login** (Meta no longer offers "Instagram login" for new apps). Dashboard, Customize the Manage messaging & content on Instagram use case, API setup with Unified login, then follow its steps: create the configuration with your Instagram account and the Facebook Page it's linked to, and generate the access token. Save it as `IG_ACCESS_TOKEN`.
+4. App settings, Basic, App secret, Show. Save it as `IG_APP_SECRET`. Keep both in your password manager. Never paste them into a chat.
+
+The bot reads the token and picks the right Meta address by itself: tokens that start with "EAA" (Unified or Facebook login) go through your Facebook Page, tokens that start with "IG" (Instagram login) go straight to Instagram. The log page shows which one it's using.
 
 ### 2. Vercel (20 min)
 1. Merge the branch with this folder into `main` first (the `dm-bot` folder has to be on `main`).

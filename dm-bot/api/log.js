@@ -1,5 +1,6 @@
 import { context, authorized } from '../lib/context.js';
 import { KEYWORDS } from '../lib/keywords.js';
+import { loginKind } from '../lib/ig.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -25,6 +26,7 @@ export default async function handler(req, res) {
     ['Keywords', KEYWORDS.map((k) => k.key).join(', ')],
     ['GUIDE links', ['GUIDE_AMAZON_LINK', 'GUIDE_SHOPMY_LINK'].map((n) => `${n.replace('GUIDE_', '').replace('_LINK', '')}: ${String(env[n] || '').trim().toLowerCase() === 'off' ? 'off' : String(env[n] || '').trim() ? 'custom link' : 'default'}`).join(', ')],
     ['Last poll', pollLast ? `${pollLast.at}${pollLast.error ? ' ERROR: ' + pollLast.error : `, ${pollLast.posts} posts, ${pollLast.comments} comments`}` : 'none yet'],
+    ['Login type', String(env.IG_ACCESS_TOKEN || '').trim() ? (loginKind(env.IG_ACCESS_TOKEN, env) === 'instagram' ? 'Instagram login (graph.instagram.com)' : 'Facebook or Unified login (graph.facebook.com, through your Page)') : 'IG_ACCESS_TOKEN NOT SET'],
     ['Token', tokenInfo && tokenInfo.refreshedAt ? `refreshed ${tokenInfo.refreshedAt}` : 'using the token pasted into Vercel'],
     ...(problem ? [['Problem', problem]] : []),
   ];

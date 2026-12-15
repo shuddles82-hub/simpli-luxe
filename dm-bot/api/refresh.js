@@ -11,6 +11,7 @@ export default async function handler(req, res) {
   }
   try {
     const data = await ig.refreshToken();
+    if (data.skipped) return res.status(200).json({ ok: true, skipped: 'Facebook or Unified login token, nothing to renew' });
     await store.log({ at: new Date().toISOString(), source: 'refresh', outcome: 'token refreshed', note: `valid for ${Math.round((data.expires_in || 0) / 86400)} days` });
     return res.status(200).json({ ok: true, refreshed: true });
   } catch (err) {
